@@ -3,8 +3,8 @@ import {
     actualizarSaldo,
     suscribirCambios,
     sincronizarSaldoDesdeBD
-} from "../src/state.js";
-import { juegosDisponibles } from "../src/dataJuegos.js";
+} from "../../../../src/state.js";
+import { juegosDisponibles } from "../../data/dataJuegos.js";
 
 function ZonaSuperior() {
     const contenedorZona = document.getElementById("contenedor-zona-superior");
