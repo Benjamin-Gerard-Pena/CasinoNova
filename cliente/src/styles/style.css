@@ -1,4 +1,5 @@
 body {
+    fount-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
     background-color: #142530;
     color: white;
     margin: 0;
@@ -222,6 +223,10 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     .contenedor-sesion {
         flex-direction: column;
     }
+    .imagen_inicio_sesion img {
+        max-width: 100%;
+        height: auto;
+    }
     .formulario_inicio_sesion, .imagen_inicio_sesion {
         width: 100%;
     }
@@ -245,4 +250,54 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     border-radius: 10px;
     background-color: #06181F;
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+}
+h1, h2, h3 { color: #CF1EF7; }
+#root { 
+    min-height: 100vh; 
+    display: flex; 
+    flex-direction: column;
+ }
+.nav-boton { 
+    color: #CF1EF7; 
+    text-decoration: none; 
+    font-weight: bold;
+ }
+.error-campo { 
+    color: #ff6b6b; 
+    font-size: .9rem;
+ }
+.vista {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px; 
+    }
+.mi-botton {
+    background-color: #CF1EF7;
+    color: #06181F;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+    text-decoration: none;
+    display: inline-block; }
+.formulario_inicio_sesion form {
+    display: flex;
+    flex-direction: column;
+    gap: 6px; 
+    width: 100%; }
+a.botton-interactivo { 
+    text-decoration: none; 
+}
+.tabla-contenedor { 
+    overflow-x: auto; 
+}
+table { 
+    width: 100%; 
+    border-collapse: 
+    collapse; 
+}
+th, td { padding: 8px; 
+    text-align: left; 
+    border-bottom: 1px solid #2c4553; 
 }

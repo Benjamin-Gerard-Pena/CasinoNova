@@ -3,12 +3,42 @@ import heroImg from './assets/hero.png'
 import reactLogo from './assets/react.svg'
 import viteLogo from './assets/vite.svg'
 import './App.css'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import './styles/style.css'
+import Header from './componentes/Header.jsx'
+import { SesionProvider } from './temporal/sesion.jsx'
+import Billetera from './vistas/Billetera.jsx'
+import Catalogo from './vistas/Catalogo.jsx'
+import Historial from './vistas/Historial.jsx'
+import Jugar from './vistas/Jugar.jsx'
+import Login from './vistas/Login.jsx'
+import NoEncontrado from './vistas/NoEncontrado.jsx'
+import Registro from './vistas/Registro.jsx'
 
 function App() {
   const [count, setCount] = useState(0)
 
   return (
     <>
+    <BrowserRouter>
+      <SesionProvider>
+        <Header busqueda={busqueda} onBusqueda={setBusqueda} />
+        <main>
+          <Routes>
+            <Route path="/" element={<Catalogo busqueda={busqueda} />} />
+            <Route path="/login" element={<Login />} />
+            <Route path="/registro" element={<Registro />} />
+            <Route path="/historial" element={<Historial />} />
+            <Route path="/billetera" element={<Billetera />} />
+            <Route path="/jugar/:juegoId" element={<Jugar />} />
+            <Route path="*" element={<NoEncontrado />} />
+          </Routes>
+        </main>
+        <footer className="pie-pagina">
+          <p>© 2026 Casino Nova - Todos los derechos reservados</p>
+        </footer>
+      </SesionProvider>
+    </BrowserRouter>
       <section id="center">
         <div className="hero">
           <img src={heroImg} className="base" width="170" height="179" alt="" />
