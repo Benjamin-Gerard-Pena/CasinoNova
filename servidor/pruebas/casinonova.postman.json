@@ -1,0 +1,109 @@
+{
+  "info":{
+    "name": "casinoNova API",
+    "schema":
+    "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:3000"},
+    {"key":  "partidaId", "value": "PEGA_EL_ID"}
+  ],
+  "item": [
+    {
+      "name": "p-11 Sin sesion (401)",
+      "request": {"method":  "GET", "url": "{{baseUrl}}/api/partidas"}
+    },
+    {
+      "name": "p-01 Registro valido (201)",
+      "request": {
+        "method": "POST",
+        "header": [{"key":  "Content-Type", "value": "application/json"}],
+        "body": {"mode": "raw", "raw": "{\n  \"usuario\": \"usuario_test\",\n  \"contrasena\": \"password123\"\n}"},
+        "url": "{{baseUrl}}/api/auth/registro"
+      }
+    },
+    {
+      "name": "P-02 Registro repetido (409)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"usuario\": \"usuario_test\",\n  \"contrasena\": \"password123\"\n}" },
+        "url": "{{baseUrl}}/api/auth/registro"
+      }
+    },
+    {
+      "name": "P-04 Login invalido (401)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"usuario\": \"usuario_test\",\n  \"contrasena\": \"incorrecta\"\n}" },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "P-03 Login valido (200)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"usuario\": \"usuario_test\",\n  \"contrasena\": \"password123\"\n}" },
+        "url": "{{baseUrl}}/api/auth/login"
+      }
+    },
+    {
+      "name": "P-05 Sesion actual /me (200)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/auth/me" }
+    },
+    {
+      "name": "P-14 Deposito valido (200)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"monto\": 10000\n}" },
+        "url": "{{baseUrl}}/api/jugador/deposito"
+      }
+    },
+    {
+      "name": "P-07 Crear partida (201)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"juegoId\": \"ruleta\",\n  \"apuesta\": 5000,\n  \"multiplicador\": 2\n}" },
+        "url": "{{baseUrl}}/api/partidas"
+      }
+    },
+    {
+      "name": "P-10 Apuesta negativa (400)",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"juegoId\": \"ruleta\",\n  \"apuesta\": -500,\n  \"multiplicador\": 2\n}" },
+        "url": "{{baseUrl}}/api/partidas"
+      }
+    },
+    {
+      "name": "P-07 Listar historial (200)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/partidas" }
+    },
+    {
+      "name": "P-13 Ver partida por ID (200)",
+      "request": { "method": "GET", "url": "{{baseUrl}}/api/partidas/{{partidaId}}" }
+    },
+    {
+      "name": "P-08 Editar comentario (200)",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": { "mode": "raw", "raw": "{\n  \"comentario\": \"Gane con el rojo\"\n}" },
+        "url": "{{baseUrl}}/api/partidas/{{partidaId}}"
+      }
+    },
+    {
+      "name": "P-09 Elimina partida - baja logica(204)",
+      "request": {"method": "DELETE", "url": "{{baseUrl}}/api/partidas/{{partidaId}}"}
+    },
+    {
+      "name": "P-06 Cerrar sesion (204)",
+      "request": {"method": "POST", "url": "{{baseUrl}}/api/auth/logout"}
+    }
+  ]
+}

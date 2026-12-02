@@ -1,0 +1,83 @@
+### probar sesion (401)
+GET http://localhost:3000/api/partidas
+### registro (201)
+POST http://localhost:3000/api/auth/registro
+content-Type: application/json
+
+{
+"usuario":"prueba3",
+"contrasena": "password123"
+}
+### registro repetitivo (409)
+POST http://localhost:3000/api/auth/registro
+content-type: application/json
+
+{
+"usuario":"prueba1",
+"contrasena": "password123"
+}
+### login invalido (401)
+POST http://localhost:3000/api/auth/login
+content-type: application/json
+
+{
+"usuario":"prueba1",
+"contrasena": "incorrecta"
+}
+### login valido (200)
+POST http://localhost:3000/api/auth/login
+content-type: application/json
+
+{
+"usuario":"prueba1",
+"contrasena": "password123"
+}
+### ver sesion actual (200)
+GET http://localhost:3000/api/auth/me
+### deposito valido (200 y subir saldo a 110000)
+POST http://localhost:3000/api/jugador/deposito
+content-type: application/json
+
+{
+"monto": 10000
+}
+### deposito invalido (400)
+POST http://localhost:3000/api/jugador/deposito
+content-type: application/json
+
+{
+"monto": -5
+}
+### crear partida valida (201)
+POST http://localhost:3000/api/partidas
+Content-Type: application/json
+
+{
+  "juegoId": "ruleta",
+  "apuesta": 5000,
+  "multiplicador": 2
+}
+### apuesta invalida (400)
+POST http://localhost:3000/api/partidas
+content-type: application/json
+
+{
+"juegoId": "ruleta",
+"apuesta": -500,
+"multiplicador": 2
+}
+### ver historial (200)
+GET http://localhost:3000/api/partidas
+### editar comentario
+PATCH http://localhost:3000/api/partidas/6b0f496511c4d5d8b3829ffd
+content-type: application/json
+
+{
+"comentario": "Gane con el rojo"
+}
+### ver partida
+GET http://localhost:3000/api/partidas/6b0f496511c4d5d8b3829ffd
+### eliminar partida (204)
+DELETE http://localhost:3000/api/partidas/6b0f496511c4d5d8b3829ffd
+### cerrar sesion (204)
+POST http://localhost:3000/api/auth/logout
