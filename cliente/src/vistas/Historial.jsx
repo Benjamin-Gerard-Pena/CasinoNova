@@ -1,11 +1,8 @@
 import { useEffect, useState } from 'react';
-import { Navigate } from 'react-router-dom';
-import { editarPartida, eliminarPartida, listarPartidas } from '../data/datosPrueba.js';
-import Estado from '../temporal/Estado.jsx';
-import { useSesion } from '../temporal/sesion.jsx';
+import { editarPartida, eliminarPartida, listarPartidas } from '../api/cliente.js';
+import Estado from '../componentes/Estado.jsx';
 
 export default function Historial() {
-  const { usuario } = useSesion();
   const [partidas, setPartidas] = useState([]);
   const [estado, setEstado] = useState('cargando');
   const [editando, setEditando] = useState(null);
@@ -22,7 +19,6 @@ export default function Historial() {
       .catch(() => setEstado('error'));
   }, []);
 
-  if (!usuario) return <Navigate to="/login" replace />;
   if (estado === 'cargando') return <Estado tipo="cargando" />;
   if (estado === 'error') return <Estado tipo="error" />;
   if (partidas.length === 0) return <Estado tipo="vacio" mensaje="Aún no tienes partidas" />;

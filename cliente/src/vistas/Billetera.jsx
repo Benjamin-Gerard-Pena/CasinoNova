@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Navigate } from 'react-router-dom';
-import { depositar } from '../data/datosPrueba.js';
-import { useSesion } from '../temporal/sesion.jsx';
+import { depositar } from '../api/cliente.js';
+import { useSesion } from '../context/SesionContexto.js';
 
 export default function Billetera() {
   const { usuario, saldo, setSaldo } = useSesion();
@@ -9,8 +8,6 @@ export default function Billetera() {
   const [error, setError] = useState('');
 
   useEffect(() => { document.title = 'Billetera'; }, []);
-
-  if (!usuario) return <Navigate to="/login" replace />;
 
   async function enviar(e) {
     e.preventDefault();

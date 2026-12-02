@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { registro } from '../data/datosPrueba.js';
+import { registro } from '../api/cliente.js';
 
 export default function Registro() {
   const navigate = useNavigate();

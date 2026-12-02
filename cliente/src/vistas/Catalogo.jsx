@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { juegosDisponibles } from '../data/dataJuegos.js';
 import TarjetaJuego from '../componentes/TarjetaJuego.jsx';
-import Estado from '../temporal/Estado.jsx';
+import Estado from '../componentes/Estado.jsx';
 
 export default function Catalogo({ busqueda }) {
   useEffect(() => { document.title = 'Juegos'; }, []);
