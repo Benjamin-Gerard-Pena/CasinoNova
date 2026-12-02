@@ -3,7 +3,7 @@ import { depositar } from '../api/cliente.js';
 import { useSesion } from '../context/SesionContexto.js';
 
 export default function Billetera() {
-  const { usuario, saldo, setSaldo } = useSesion();
+  const {saldo, setSaldo } = useSesion();
   const [monto, setMonto] = useState('');
   const [error, setError] = useState('');
 
