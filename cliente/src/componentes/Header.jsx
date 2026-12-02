@@ -1,12 +1,12 @@
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import { useSesion } from '../temporal/sesion.jsx';
+import { useSesion } from '../context/sesion.jsx';
 
 export default function Header({ busqueda, onBusqueda }) {
   const { usuario, saldo, logout } = useSesion();
   const navigate = useNavigate();
 
-  function cerrarSesion() {
-    logout();
+  async function cerrarSesion() {
+    await logout();
     navigate('/login');
   }
 
