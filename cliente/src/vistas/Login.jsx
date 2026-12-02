@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { useSesion } from '../temporal/sesion.jsx';
+import { useSesion } from '../context/SesionContexto.js';
 
 export default function Login() {
   const { login } = useSesion();

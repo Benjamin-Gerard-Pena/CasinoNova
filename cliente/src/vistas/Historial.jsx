@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
 import { editarPartida, eliminarPartida, listarPartidas } from '../data/datosPrueba.js';
-import Estado from '../temporal/Estado.jsx';
-import { useSesion } from '../temporal/sesion.jsx';
+import Estado from '../componentes/Estado.jsx';
+import { useSesion } from '../context/SesionContexto.js';
 
 export default function Historial() {
   const { usuario } = useSesion();

@@ -2,7 +2,8 @@ import { useState } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import './styles/style.css'
 import Header from './componentes/Header.jsx'
-import { SesionProvider } from './temporal/sesion.jsx'
+import RutaProtegida from './componentes/RutaProtegida.jsx'
+import { SesionProvider } from './context/SesionProvider.jsx'
 import Billetera from './vistas/Billetera.jsx'
 import Catalogo from './vistas/Catalogo.jsx'
 import Historial from './vistas/Historial.jsx'
@@ -23,9 +24,9 @@ function App() {
             <Route path="/" element={<Catalogo busqueda={busqueda} />} />
             <Route path="/login" element={<Login />} />
             <Route path="/registro" element={<Registro />} />
-            <Route path="/historial" element={<Historial />} />
-            <Route path="/billetera" element={<Billetera />} />
-            <Route path="/jugar/:juegoId" element={<Jugar />} />
+            <Route path="/historial" element={<RutaProtegida><Historial /></RutaProtegida>} />
+            <Route path="/billetera" element={<RutaProtegida><Billetera /></RutaProtegida>} />
+            <Route path="/jugar/:juegoId" element={<RutaProtegida><Jugar /></RutaProtegida>} />
             <Route path="*" element={<NoEncontrado />} />
           </Routes>
         </main>

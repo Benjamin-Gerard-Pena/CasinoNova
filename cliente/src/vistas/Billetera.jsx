@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { Navigate } from 'react-router-dom';
-import { depositar } from '../data/datosPrueba.js';
-import { useSesion } from '../temporal/sesion.jsx';
+import { depositar } from '../api/cliente.js';
+import { useSesion } from '../context/SesionContexto.js';
 
 export default function Billetera() {
   const { usuario, saldo, setSaldo } = useSesion();
