@@ -1,6 +1,6 @@
 import {useState} from 'react';
 import {crearPartida} from '../api/cliente.js';
-import {useSesion} from '../context/SesionContext.js';
+import {useSesion} from '../context/SesionContexto.js';
 
 export default function PanelApuesta({juego}) {
   const {setSaldo} = useSesion();
@@ -34,7 +34,7 @@ export default function PanelApuesta({juego}) {
         setResultado(r.partida);
     }
     catch(err) {
-        setError(err.message;
+        setError(err.message);
     }
     finally {
         setCargando(false);
