@@ -1,16 +1,14 @@
 import { useEffect } from 'react';
-import { Link, Navigate, useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { juegosDisponibles } from '../data/dataJuegos.js';
-import { useSesion } from '../context/SesionContexto.js';
+import PanelApuesta from '../componentes/PanelApuesta.jsx';
 
 export default function Jugar() {
   const { juegoId } = useParams();
-  const { usuario } = useSesion();
   const juego = juegosDisponibles.find((j) => j.id === juegoId);
 
   useEffect(() => { document.title = juego ? juego.nombre : 'Juego no encontrado'; }, [juego]);
 
-  if (!usuario) return <Navigate to="/login" replace />;
   if (!juego) return <section className="vista"><h1>Ese juego no existe</h1><Link to="/">Volver</Link></section>;
 
   return (
@@ -18,6 +16,7 @@ export default function Jugar() {
       <Link to="/">Volver</Link>
       <h1>{juego.nombre}</h1>
       <p>{juego.regla}</p>
+      {juego.id === 'ruleta' ? <PanelApuesta juego={juego} /> : <p>Próximamente</p>}
     </section>
   );
 }
