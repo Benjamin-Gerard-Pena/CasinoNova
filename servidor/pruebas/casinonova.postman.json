@@ -67,7 +67,7 @@
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\n  \"juegoId\": \"ruleta\",\n  \"apuesta\": 5000,\n  \"multiplicador\": 2\n}" },
+        "body": { "mode": "raw", "raw": "{\n  \"juegoId\": \"ruleta\",\n  \"apuesta\": 5000,\n  \"eleccion\": \"rojo\"}" },
         "url": "{{baseUrl}}/api/partidas"
       }
     },
@@ -76,7 +76,7 @@
       "request": {
         "method": "POST",
         "header": [{ "key": "Content-Type", "value": "application/json" }],
-        "body": { "mode": "raw", "raw": "{\n  \"juegoId\": \"ruleta\",\n  \"apuesta\": -500,\n  \"multiplicador\": 2\n}" },
+        "body": { "mode": "raw", "raw": "{\n  \"juegoId\": \"ruleta\",\n  \"apuesta\": -500,\n  \"eleccion\": \"rojo\"}" },
         "url": "{{baseUrl}}/api/partidas"
       }
     },

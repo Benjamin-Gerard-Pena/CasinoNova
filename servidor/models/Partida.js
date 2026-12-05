@@ -35,6 +35,19 @@ const partidaSchema = new mongoose.Schema({
         required: true,
         min: 0
     },
+    numero:{
+      type: Number,
+      min: 0,
+      max: 36
+    },
+    color:{
+        type: String,
+        enum: ['rojo', 'negro', 'verde']
+    },
+    crashPoint:{
+      type: Number,
+      min: 1,
+    },
     comentario: {
         type: String,
         default: '',

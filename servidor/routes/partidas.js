@@ -3,33 +3,39 @@ import mongoose from 'mongoose';
 import Jugador from '../models/Jugador.js';
 import Partida from '../models/Partida.js';
 import requiereSesion from '../middleware/requiereSesion.js';
-import { JUEGOS } from '../config/juegos.js';
+import { JUEGOS, sortearRuleta, sortearDino, sortearSlots } from '../config/juegos.js';
 const router = express.Router();
 router.use(requiereSesion);
 router.post('/', async (req, res) => {
-    try{
-        const {juegoId, apuesta, multiplicador} = req.body;
+    try {
+        const {juegoId, apuesta, eleccion} = req.body || {};
         const reglas = JUEGOS[juegoId];
-        if(!reglas){
-            return res.status(400).json({error: 'Error juego invalido'});
+        if (!reglas || juegoId === 'blackjack') {
+            return res.status(400).json({error: 'juego no disponible'})
         }
         if (typeof apuesta !== 'number' || !Number.isInteger(apuesta) || apuesta < reglas.minBet || apuesta > reglas.maxBet) {
-            return res.status(400).json({error: `Error la apuesta debe ser un numero entero entre ${reglas.minBet} y ${reglas.maxBet}`});
+            return res.status(400).json({error: `La apuesta debe ser un número entero entre ${reglas.minBet} y ${reglas.maxBet}`});
         }
-        if (typeof multiplicador !== 'number' || !Number.isFinite(multiplicador) || multiplicador < 0 || multiplicador > reglas.maxMult) {
-            return res.status(400).json({error: 'Error multiplicador invalido'});
+        let sorteo;
+        if (juegoId === 'ruleta') sorteo = sortearRuleta(apuesta, eleccion);
+        else if (juegoId === 'dino') sorteo = sortearDino(apuesta, eleccion);
+        else if (juegoId === 'slots') sorteo = sortearSlots(apuesta, eleccion);
+
+        if (sorteo.error) {
+            return res.status(400).json({error: sorteo.error});
         }
-        const premio = Math.round(apuesta * multiplicador);
+        const {multiplicador, premio, guardar, extra} = sorteo;
         let resultado = 'PERDIDO';
-        if(premio > apuesta) resultado = 'GANADO';
+        if (premio > apuesta) resultado = 'GANADO';
         else if (premio === apuesta) resultado = 'EMPATE';
+
         const jugador = await Jugador.findOneAndUpdate(
             {_id: req.session.jugadorId, saldo: {$gte: apuesta}},
-            { $inc: {saldo : premio - apuesta}},
-            {new : true}
+            {$inc: {saldo: premio - apuesta}},
+            {new: true}
         );
         if (!jugador) {
-            return res.status(400).json({ error: 'Saldo insuficiente' });
+            return res.status(400).json({error: 'Saldo insuficiente'});
         }
         const partida = await Partida.create({
             jugador: req.session.jugadorId,
@@ -38,12 +44,13 @@ router.post('/', async (req, res) => {
             multiplicador,
             premio,
             resultado,
-            saldoPosterior: jugador.saldo
+            saldoPosterior: jugador.saldo,
+            ...guardar
         });
-        return res.status(201).json({ partida, saldo: jugador.saldo });
+        return res.status(201).json({partida, saldo: jugador.saldo, ...extra});
     } catch (error) {
-        console.error('Error al crear partida:', error);
-        return res.status(500).json({ error: 'Error interno' });
+        console.error('Error al crear partida', error);
+        return res.status(500).json({error: 'Error interno'});
     }
 });
 router.get('/', async (req, res) => {

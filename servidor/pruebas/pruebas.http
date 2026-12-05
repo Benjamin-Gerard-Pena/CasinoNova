@@ -55,7 +55,7 @@ Content-Type: application/json
 {
   "juegoId": "ruleta",
   "apuesta": 5000,
-  "multiplicador": 2
+  "eleccion": "rojo"
 }
 ### apuesta invalida (400)
 POST http://localhost:3000/api/partidas
