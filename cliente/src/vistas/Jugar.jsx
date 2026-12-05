@@ -16,7 +16,7 @@ export default function Jugar() {
       <Link to="/">Volver</Link>
       <h1>{juego.nombre}</h1>
       <p>{juego.regla}</p>
-      {juego.id === 'ruleta' ? <PanelApuesta juego={juego} /> : <p>Próximamente</p>}
+        {['ruleta', 'dino', 'slots'].includes(juego.id) ? <PanelApuesta juego={juego} /> : <p> proximamente</p> }
     </section>
   );
 }
