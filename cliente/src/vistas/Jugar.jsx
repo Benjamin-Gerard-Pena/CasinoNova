@@ -23,7 +23,7 @@ export default function Jugar() {
 
   return (
     <section className="vista">
-      <Link to="/">Volver</Link>
+      <Link to="/" className="mi-botton">Volver a juegos</Link>
       <h1>{juego.nombre}</h1>
       <p>{juego.regla}</p>
       {contenido}
