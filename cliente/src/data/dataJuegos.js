@@ -29,6 +29,6 @@ export const juegosDisponibles = [
         minBet: 2500,
         maxBet: 600000,
         regla: "Detén el vuelo antes de que choque para cobrar.",
-        imagen: "images/aviator.webp"
+        imagen: "images/dino.webp"
     }
 ];

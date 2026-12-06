@@ -1156,10 +1156,14 @@
             crashPoint: state.crashPoint,
             yaReclamo: Boolean(state.apiCashedOut)
         }, window.location.origin);
-        setTimeout(() => {
+        esperaTimeout = setTimeout(() => {
             startWaitingPhase();
         }, 3600);
     }
+
+    // Guarda el temporizador que reinicia la pantalla después de un choque,
+    // para poder cancelarlo si el jugador apuesta antes de que se cumpla.
+    let esperaTimeout = null;
 
     const canvas = document.getElementById('dinoCanvas');
     const ctx = canvas.getContext('2d');
@@ -1795,6 +1799,7 @@
         if (!data) return;
 
         if (data.tipo === "JUGAR_DINO_API") {
+            clearTimeout(esperaTimeout);
             state.phase = 'RUNNING';
             state.startTime = performance.now();
             state.lastDangerWaveTime = state.startTime;
