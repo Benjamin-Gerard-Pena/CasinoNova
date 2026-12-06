@@ -4,9 +4,9 @@ Casino web con saldo ficticio en CLP. Flujo principal: crear cuenta, iniciar ses
 
 ## Integrantes
 
-- Persona 1: Nicolas Quezada
-- Persona 2: Benjamin Peña
-- Persona 3: Diego Sanchez
+- Benjamín Peña: backend (Express, MongoDB, rutas de la API)
+- Diego Sánchez: vistas React y registro de pruebas
+- Nicolás Quezada: integración React ↔ API
 
 ## Requisitos
 
@@ -31,13 +31,40 @@ cp .env.example .env
 npm run dev
 ```
 
+## Variables de entorno
+
+`servidor/.env` (copiar desde `servidor/.env.example`):
+
+| Variable | Qué es |
+| --- | --- |
+| `MONGO_URI` | URI de conexión a MongoDB Atlas (pedirla al equipo; nunca se sube al repo) |
+| `PORT` | Puerto de Express (por defecto 3000) |
+| `SESSION_SECRET` | Texto largo y aleatorio para firmar la cookie de sesión |
+| `FRONTEND_URL` | URL del cliente (en local `http://localhost:5173`) |
+| `DNS_SERVERS` | Opcional. Solo si aparece `querySrv ECONNREFUSED` en Windows: `8.8.8.8,1.1.1.1` |
+
+`cliente/.env`: `VITE_API_URL` se deja vacío en local (Vite redirige `/api` a `localhost:3000`).
+
+En MongoDB Atlas, la IP del equipo debe estar permitida en *Network Access*.
+
 ## Rutas de la API
 
-(Copiar el contrato de la Persona 1)
+Todas responden JSON. Las rutas con sesión "Sí" responden 401 si no hay sesión iniciada.
 
-| Método | Ruta | Descripción |
-| --- | --- | --- |
-|  |  |  |
+| Método | Ruta | Sesión | Descripción | Respuestas |
+| --- | --- | --- | --- | --- |
+| POST | `/api/auth/registro` | No | Crea un jugador `{ usuario, contrasena }` | 201, 400, 409 |
+| POST | `/api/auth/login` | No | Inicia sesión | 200, 400, 401 |
+| GET | `/api/auth/me` | Sí | Devuelve el jugador de la sesión | 200, 401 |
+| POST | `/api/auth/logout` | No | Cierra la sesión | 204 (sin cuerpo) |
+| POST | `/api/jugador/deposito` | Sí | Suma saldo `{ monto }` (entero de 1 a 1.000.000) | 200, 400 |
+| POST | `/api/partidas` | Sí | Apuesta `{ juegoId, apuesta, eleccion }`; el servidor sortea y guarda la partida | 201, 400 |
+| GET | `/api/partidas` | Sí | Lista las partidas del jugador (sin las eliminadas) | 200 |
+| GET | `/api/partidas/:id` | Sí | Detalle de una partida propia | 200, 400, 403, 404 |
+| PATCH | `/api/partidas/:id` | Sí | Edita el comentario `{ comentario }` (máx. 200) | 200, 400, 403, 404 |
+| DELETE | `/api/partidas/:id` | Sí | Baja lógica (`oculta: true`) | 204, 400, 403, 404 |
+| POST | `/api/partidas/dino/iniciar` | Sí | Descuenta la apuesta y sortea el punto de choque | 200, 400 |
+| POST | `/api/partidas/dino/finalizar` | Sí | Registra el retiro `{ retiro }` y guarda la partida | 201, 400 |
 
 ## Despliegue
 
@@ -48,4 +75,3 @@ npm run dev
 ## Pruebas
 
 Ver [pruebas/PRUEBAS.md](pruebas/PRUEBAS.md).
-        
