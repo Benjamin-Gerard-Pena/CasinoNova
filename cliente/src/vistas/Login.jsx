@@ -2,6 +2,10 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useSesion } from '../context/SesionContexto.js';
 
+// Mismos límites que en Registro.jsx
+const MAX_USUARIO = 20;
+const MAX_CONTRASENA = 16;
+
 export default function Login() {
   const { login } = useSesion();
   const navigate = useNavigate();
@@ -10,6 +14,27 @@ export default function Login() {
   const [errores, setErrores] = useState({});
 
   useEffect(() => { document.title = 'Iniciar sesión'; }, []);
+
+  // Cambia el mensaje de error de un solo campo y deja los demás como estaban.
+  function ponerError(campo, mensaje) {
+    const copia = { ...errores };
+    copia[campo] = mensaje;
+    setErrores(copia);
+  }
+
+  // Si el texto trae un espacio o pasa el máximo, no lo acepta y muestra el error.
+  function revisarCampo(texto, campo, maximo, nombre, guardar) {
+    if (texto.includes(' ')) {
+      ponerError(campo, nombre + ' no puede tener espacios.');
+      return;
+    }
+    if (texto.length > maximo) {
+      ponerError(campo, nombre + ' puede tener como máximo ' + maximo + ' caracteres.');
+      return;
+    }
+    ponerError(campo, '');
+    guardar(texto);
+  }
 
   async function enviar(e) {
     e.preventDefault();
@@ -33,17 +58,19 @@ export default function Login() {
         <h1>Inicia sesión</h1>
         <form onSubmit={enviar} noValidate>
           <label htmlFor="usuario">Usuario:</label>
-          <input id="usuario" type="text" value={usuario} onChange={(e) => setUsuario(e.target.value)} />
-          {errores.usuario && <p className="error-campo">{errores.usuario}</p>}
+          <input id="usuario" type="text" value={usuario}
+            onChange={(e) => revisarCampo(e.target.value, 'usuario', MAX_USUARIO, 'El usuario', setUsuario)} />
+          {errores.usuario && <p className="error-campo" role="alert">{errores.usuario}</p>}
 
           <label htmlFor="contrasena">Contraseña:</label>
-          <input id="contrasena" type="password" value={contrasena} onChange={(e) => setContrasena(e.target.value)} />
-          {errores.contrasena && <p className="error-campo">{errores.contrasena}</p>}
+          <input id="contrasena" type="password" value={contrasena}
+            onChange={(e) => revisarCampo(e.target.value, 'contrasena', MAX_CONTRASENA, 'La contraseña', setContrasena)} />
+          {errores.contrasena && <p className="error-campo" role="alert">{errores.contrasena}</p>}
 
-          {errores.general && <p className="error-campo">{errores.general}</p>}
+          {errores.general && <p className="error-campo" role="alert">{errores.general}</p>}
 
           <button type="submit" className="mi-botton">Iniciar sesión</button>
-          <Link to="/registro">Crear cuenta</Link>
+          <Link to="/registro" className="mi-botton">Crear cuenta</Link>
         </form>
       </div>
       <div className="imagen_inicio_sesion">
