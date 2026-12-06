@@ -11,7 +11,7 @@ router.post('/registro', async (req, res) => {
         }
         if (typeof contrasena !== 'string' || contrasena.length < 6 || contrasena.length > 16) {
             return res.status(400).json({ error: 'La contraseña debe tener entre 6 y 16 caracteres' });
-}
+        }
         const existe = await Jugador.findOne({ usuario });
         if (existe) {
             return res.status(409).json({ error: 'Ese usuario ya existe' });
