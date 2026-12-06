@@ -1151,7 +1151,11 @@
             state.bets[slot].active = false;
             syncBetButtonUI(slot);
         });
-
+        window.parent.postMessage({
+            tipo: 'DINO_IMPACTO',
+            crashPoint: state.crashPoint,
+            yaReclamo: Boolean(state.apiCashedOut)
+        }, window.location.origin);
         setTimeout(() => {
             startWaitingPhase();
         }, 3600);
@@ -1578,7 +1582,7 @@
     function mainLoop(now) {
         if (state.phase === 'WAITING') {
         } else if (state.phase === 'RUNNING') {
-            const elapsedSec = (now - state.startTime) / 1000;
+            const elapsedSec = Math.max(0, (now - state.startTime) / 1000);
             state.baseMultiplier = getSlowSuspenseMultiplier(elapsedSec);
             const nextMult = state.baseMultiplier + state.bonusMultiplier;
 
@@ -1673,13 +1677,6 @@
                 state.FatalMeteor.progress = Math.min(1, state.FatalMeteor.progress + 0.085);
                 state.FatalMeteor.x = state.FatalMeteor.startX + (dinoPos.x - state.FatalMeteor.startX) * state.FatalMeteor.progress;
                 state.FatalMeteor.y = state.FatalMeteor.startY + (dinoPos.y - state.FatalMeteor.startY) * state.FatalMeteor.progress;
-            }
-
-            if (state.apiObjetivo && !state.apiCashedOut && nextMult >= state.apiObjetivo && state.apiObjetivo <= state.crashPoint) {
-                state.apiCashedOut = true;
-                playSfx('cashout');
-                spawnConfetti(dinoPos.x, dinoPos.y - 30);
-                showWinToast(`¡GANASTE! (${state.apiObjetivo.toFixed(2)}x)`, `+${formatCLP(state.apiPremio)}`);
             }
 
             if (nextMult >= state.crashPoint) {
@@ -1795,25 +1792,36 @@
 
     window.addEventListener("message", (event) => {
         const data = event.data;
-        if (!data || data.tipo !== "JUGAR_DINO_API") return;
+        if (!data) return;
 
-        state.phase = 'RUNNING';
-        state.startTime = performance.now();
-        state.lastDangerWaveTime = state.startTime;
-        state.baseMultiplier = 1.00;
-        state.bonusMultiplier = 0.00;
-        state.multiplier = 1.00;
-        state.crashPoint = Number(data.crashPoint) || 1.00;
-        state.apiObjetivo = Number(data.objetivo) || 2.00;
-        state.apiPremio = Number(data.premio) || 0;
-        state.apiCashedOut = false;
-        state.FatalMeteor = null;
-        state.nearMisses = [];
-        state.bonusItems = [];
+        if (data.tipo === "JUGAR_DINO_API") {
+            state.phase = 'RUNNING';
+            state.startTime = performance.now();
+            state.lastDangerWaveTime = state.startTime;
+            state.baseMultiplier = 0.50;
+            state.bonusMultiplier = 0.00;
+            state.multiplier = 0.50;
+            state.crashPoint = Number(data.crashPoint) || 1.00;
+            state.apiApuesta = Number(data.apuesta) || 0;
+            state.apiCashedOut = false;
+            state.FatalMeteor = null;
+            state.nearMisses = [];
+            state.bonusItems = [];
 
-        document.getElementById('countdownWrapper').classList.add('hidden');
-        document.getElementById('seismicAlertBanner').classList.add('hidden');
-        document.getElementById('roundStateBanner').textContent = `🦖 CORRIENDO · META: ${state.apiObjetivo.toFixed(2)}x`;
+            document.getElementById('countdownWrapper').classList.add('hidden');
+            document.getElementById('seismicAlertBanner').classList.add('hidden');
+            document.getElementById('roundStateBanner').textContent = '🦖 ¡CORRIENDO! APRIETA RECLAMAR ANTES DEL METEORITO';
+        } else if (data.tipo === "RECLAMAR_DINO_API") {
+            if (state.phase === 'RUNNING' && !state.apiCashedOut) {
+                state.apiCashedOut = true;
+                const retiro = Number(state.multiplier.toFixed(2));
+                const premioEst = Math.round(state.apiApuesta * retiro);
+                playSfx('cashout');
+                spawnConfetti(dinoPos.x, dinoPos.y - 30);
+                showWinToast(`¡RECLAMADO EN ${retiro.toFixed(2)}x!`, `+${formatCLP(premioEst)}`);
+                window.parent.postMessage({ tipo: 'DINO_RECLAMADO', retiro }, window.location.origin);
+            }
+        }
     });
 
     window.addEventListener('load', () => {

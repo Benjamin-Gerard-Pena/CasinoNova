@@ -357,7 +357,7 @@
         }
 
         .lines-deck {
-            display: flex;
+            display: none;
             align-items: center;
             gap: 10px;
             background: rgba(13, 4, 23, 0.65);
@@ -840,6 +840,7 @@
         }
 
         refresh();
+        window.parent.postMessage({ tipo: 'ANIMACION_TERMINADA' }, window.location.origin);
     }
 
     function girarDesdeAPI(data) {
@@ -884,7 +885,11 @@
         if (!data || typeof data !== "object") return;
         if (data.tipo === "GIRAR_SLOTS_API") {
             girarDesdeAPI(data);
-        }
+    } else if (data.tipo === "ACTUALIZAR_LINEAS") {
+        nLines = Number(data.lineas) || 9;
+        refresh();
+        previewLines();
+    }
     });
 
     refresh();

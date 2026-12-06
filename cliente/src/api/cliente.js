@@ -65,3 +65,10 @@ export async function editarPartida(id, cambios) {
 export function eliminarPartida(id) {
   return pedir(`/partidas/${id}`, { method: 'DELETE' });
 }
+export function iniciarDino(apuesta) {
+  return pedir('/partidas/dino/iniciar', { method: 'POST', body: { apuesta } });
+}
+
+export function finalizarDino(retiro) {
+  return pedir('/partidas/dino/finalizar', { method: 'POST', body: { retiro } });
+}
