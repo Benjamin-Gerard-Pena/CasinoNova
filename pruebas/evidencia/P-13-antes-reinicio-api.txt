@@ -1,0 +1,76 @@
+Caso:      P-13 Persistencia tras reiniciar la API
+Petición:  GET http://localhost:3000/api/partidas (con la sesión de prueba1 iniciada)
+Momento:   ANTES de reiniciar Express (06-12-2026, 20:07)
+Commit:    e50440c
+Usuario:   prueba1 (saldo actual: $859.622)
+
+Partidas que devolvió la API (de la más nueva a la más antigua)
+---------------------------------------------------------------
+
+_id                        Juego   Apuesta  Resultado  Premio  Saldo posterior  Detalle
+6b15e9aa1137d855bc309703   dino     60000   GANADO     67800   859622           retiró en 1.13x, meteorito en 1.25x
+6b15e9941137d855bc309701   slots    60000   PERDIDO        0   911822           multiplicador 0
+6b15e9871137d855bc309700   ruleta   20000   GANADO     40000   971822           salió el 16 (rojo), apostó a rojo
+
+Comparación con DESPUÉS del reinicio
+------------------------------------
+Ver P-13-despues-reinicio.png (misma petición a las 20:18, después de Ctrl+C y npm run dev):
+los 3 _id, los valores y el saldo posterior (859622) son iguales. Se reinició solo Express,
+sin vaciar ni volver a cargar la base.
+
+Respuesta completa de la API
+----------------------------
+
+{
+  "_id": "6b15e9aa1137d855bc309703",
+  "jugador": "6b0f47d073534176be0476ed",
+  "juegoId": "dino",
+  "apuesta": 60000,
+  "multiplicador": 1.13,
+  "premio": 67800,
+  "resultado": "GANADO",
+  "saldoPosterior": 859622,
+  "crashPoint": 1.25,
+  "comentario": "",
+  "oculta": false,
+  "fecha": "2026-12-06T23:03:06.151Z",
+  "createdAt": "2026-12-06T23:03:06.151Z",
+  "updatedAt": "2026-12-06T23:03:06.151Z",
+  "__v": 0
+}
+
+{
+  "_id": "6b15e9941137d855bc309701",
+  "jugador": "6b0f47d073534176be0476ed",
+  "juegoId": "slots",
+  "apuesta": 60000,
+  "multiplicador": 0,
+  "premio": 0,
+  "resultado": "PERDIDO",
+  "saldoPosterior": 911822,
+  "comentario": "",
+  "oculta": false,
+  "fecha": "2026-12-06T23:02:44.924Z",
+  "createdAt": "2026-12-06T23:02:44.925Z",
+  "updatedAt": "2026-12-06T23:02:44.925Z",
+  "__v": 0
+}
+
+{
+  "_id": "6b15e9871137d855bc309700",
+  "jugador": "6b0f47d073534176be0476ed",
+  "juegoId": "ruleta",
+  "apuesta": 20000,
+  "multiplicador": 2,
+  "premio": 40000,
+  "resultado": "GANADO",
+  "saldoPosterior": 971822,
+  "numero": 16,
+  "color": "rojo",
+  "comentario": "",
+  "oculta": false,
+  "fecha": "2026-12-06T23:02:31.265Z",
+  "createdAt": "2026-12-06T23:02:31.266Z",
+  "updatedAt": "2026-12-06T23:02:31.266Z",
+  "__v": 0
+}
