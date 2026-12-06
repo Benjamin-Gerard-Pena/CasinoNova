@@ -1,5 +1,12 @@
 import dotenv from 'dotenv';
+import dns from 'node:dns';
 dotenv.config();
+
+// En algunos PC con Windows, Node no lee bien el DNS del sistema y falla con
+// "querySrv ECONNREFUSED". Si DNS_SERVERS viene en el .env, se usan esos servidores.
+if (process.env.DNS_SERVERS) {
+    dns.setServers(process.env.DNS_SERVERS.split(','));
+}
 import session from 'express-session';
 import mongoStore from 'connect-mongo';
 import express from 'express';
