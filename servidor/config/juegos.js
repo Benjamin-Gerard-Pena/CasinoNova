@@ -26,21 +26,25 @@ export function sortearRuleta(apuesta, eleccion){
     };
 }
 //dino
-export function sortearDino(apuesta, eleccion){
-    if(typeof eleccion !== 'number' || !Number.isFinite(eleccion) || eleccion <1.01 || eleccion > 100) {
-        return {error: 'El multiplicador debe ser entre 1.01 a 100'};
-    }
-    const objetivo = Math.round(eleccion * 100)/100;
+//dino
+export function sortearCrashPointDino() {
     const r = Math.random();
-    const raw = Math.max(1.0, Math.min(100, 0.97 /(1 - r)));
-    const crashPoint = Math.floor(raw * 100) / 100;
+    const raw = Math.max(1.0, Math.min(100, 0.97 / (1 - r)));
+    return Math.floor(raw * 100) / 100;
+}
+export function sortearDino(apuesta, eleccion) {
+    if (typeof eleccion !== 'number' || !Number.isFinite(eleccion) || eleccion < 1.01 || eleccion > 100) {
+        return { error: 'El multiplicador debe ser entre 1.01 a 100' };
+    }
+    const objetivo = Math.round(eleccion * 100) / 100;
+    const crashPoint = sortearCrashPointDino();
     const multiplicador = objetivo <= crashPoint ? objetivo : 0;
     const premio = Math.round(apuesta * multiplicador);
     return {
         multiplicador,
         premio,
-        guardar: {crashPoint},
-        extra: {crashPoint}
+        guardar: { crashPoint },
+        extra: { crashPoint }
     };
 }
 //slots
