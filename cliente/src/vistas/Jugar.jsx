@@ -2,6 +2,8 @@ import { useEffect } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { juegosDisponibles } from '../data/dataJuegos.js';
 import PanelApuesta from '../componentes/PanelApuesta.jsx';
+import Ruleta from '../componentes/Ruleta.jsx';
+import '../styles/juegos.css';
 
 export default function Jugar() {
   const { juegoId } = useParams();
@@ -11,12 +13,20 @@ export default function Jugar() {
 
   if (!juego) return <section className="vista"><h1>Ese juego no existe</h1><Link to="/">Volver</Link></section>;
 
+  // La ruleta tiene su propio componente; dino y slots usan PanelApuesta.
+  let contenido = <p>Próximamente</p>;
+  if (juego.id === 'ruleta') {
+    contenido = <Ruleta juego={juego} />;
+  } else if (juego.id === 'dino' || juego.id === 'slots') {
+    contenido = <PanelApuesta juego={juego} />;
+  }
+
   return (
     <section className="vista">
       <Link to="/">Volver</Link>
       <h1>{juego.nombre}</h1>
       <p>{juego.regla}</p>
-        {['ruleta', 'dino', 'slots'].includes(juego.id) ? <PanelApuesta juego={juego} /> : <p> proximamente</p> }
+      {contenido}
     </section>
   );
 }
