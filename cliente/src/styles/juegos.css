@@ -1,0 +1,132 @@
+/* Estilos de Ruleta y Blackjack. Usa los mismos colores de style.css:
+   fondo #142530 / #06181F, morado #CF1EF7. */
+
+.juego {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    background-color: #06181F;
+    border: 1px solid #CF1EF7;
+    border-radius: 12px;
+    padding: 20px;
+}
+.juego-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+.juego-form input {
+    padding: 8px;
+    border-radius: 8px;
+    border: 1px solid #2c4553;
+    width: 140px;
+}
+.mi-botton:disabled {
+    opacity: .6;
+    cursor: not-allowed;
+}
+.juego-resultado {
+    border-radius: 10px;
+    padding: 10px 16px;
+    font-weight: bold;
+}
+.juego-resultado p { margin: 4px 0; }
+.juego-resultado.gano { background-color: #0f5132; }
+.juego-resultado.perdio { background-color: #5c1a1a; }
+.juego-resultado.empate { background-color: #2c4553; }
+
+/* ---------- Colores compartidos ---------- */
+.color-rojo { background-color: #c0262d; color: white; }
+.color-negro { background-color: #111; color: white; }
+.color-verde { background-color: #12804a; color: white; }
+
+/* ---------- Ruleta ---------- */
+.ruleta-bola {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    font-weight: bold;
+    border: 4px solid #CF1EF7;
+    background-color: #142530;
+}
+.ruleta-bola.girando { animation: rebote .3s infinite alternate; }
+@keyframes rebote {
+    from { transform: scale(1); }
+    to { transform: scale(1.08); }
+}
+.ruleta-tablero {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    gap: 4px;
+}
+.casilla, .casilla-color {
+    border: 2px solid transparent;
+    border-radius: 6px;
+    padding: 8px 0;
+    font-weight: bold;
+    cursor: pointer;
+}
+.casilla.cero { grid-column: 1 / -1; }
+.ruleta-colores {
+    display: flex;
+    gap: 8px;
+}
+.casilla-color {
+    flex: 1;
+    padding: 10px;
+}
+.casilla.elegida, .casilla-color.elegida {
+    border-color: #CF1EF7;
+    box-shadow: 0 0 8px #CF1EF7;
+}
+.casilla.ganadora { outline: 3px solid gold; }
+.casilla:disabled, .casilla-color:disabled { cursor: not-allowed; }
+
+/* ---------- Blackjack ---------- */
+.bj-mesa {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    background-color: #0b4d2c;
+    border-radius: 12px;
+    padding: 16px;
+}
+.bj-mano h2 { margin: 0 0 8px; font-size: 1.1rem; }
+.bj-cartas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.carta {
+    width: 60px;
+    height: 88px;
+    background-color: white;
+    color: #111;
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 6px;
+    box-sizing: border-box;
+    font-weight: bold;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, .5);
+}
+.carta .palo { align-self: flex-end; font-size: 1.4rem; }
+.carta.roja { color: #c0262d; }
+.carta.reverso {
+    background: repeating-linear-gradient(45deg, #CF1EF7, #CF1EF7 6px, #9B0EB3 6px, #9B0EB3 12px);
+}
+.bj-acciones {
+    display: flex;
+    gap: 10px;
+}
+
+@media (max-width: 600px) {
+    .ruleta-tablero { grid-template-columns: repeat(6, 1fr); }
+}
