@@ -65,6 +65,11 @@ Todas responden JSON. Las rutas con sesión "Sí" responden 401 si no hay sesió
 | DELETE | `/api/partidas/:id` | Sí | Baja lógica (`oculta: true`) | 204, 400, 403, 404 |
 | POST | `/api/partidas/dino/iniciar` | Sí | Descuenta la apuesta y sortea el punto de choque | 200, 400 |
 | POST | `/api/partidas/dino/finalizar` | Sí | Registra el retiro `{ retiro }` y guarda la partida | 201, 400 |
+| POST | `/api/partidas/blackjack/iniciar` | Sí | Descuenta la apuesta `{ apuesta }` y reparte; la casa muestra solo su primera carta | 200, 201, 400 |
+| POST | `/api/partidas/blackjack/pedir` | Sí | Entrega una carta más al jugador | 200, 201, 400 |
+| POST | `/api/partidas/blackjack/plantarse` | Sí | Juega la casa (pide hasta 17) y guarda la partida | 201, 400 |
+
+En Blackjack, el mazo y las manos se guardan en la sesión del servidor. `iniciar` y `pedir` responden 201 cuando la mano termina altiro (Blackjack de entrada o el jugador se pasa de 21).
 
 ## Despliegue
 
