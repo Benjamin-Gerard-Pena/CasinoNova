@@ -41,12 +41,19 @@ content-type: application/json
 {
 "monto": 10000
 }
-### deposito invalido (400)
+### deposito invalido: negativo (400)
 POST http://localhost:3000/api/jugador/deposito
 content-type: application/json
 
 {
 "monto": -5
+}
+### deposito invalido: decimal (400)
+POST http://localhost:3000/api/jugador/deposito
+content-type: application/json
+
+{
+"monto": 1500.5
 }
 ### crear partida valida (201)
 POST http://localhost:3000/api/partidas
@@ -64,7 +71,7 @@ content-type: application/json
 {
 "juegoId": "ruleta",
 "apuesta": -500,
-"multiplicador": 2
+"eleccion": "rojo"
 }
 ### ver historial (200)
 GET http://localhost:3000/api/partidas
@@ -108,3 +115,21 @@ POST http://localhost:3000/api/partidas/blackjack/pedir
 POST http://localhost:3000/api/partidas/blackjack/plantarse
 ### cerrar sesion (204)
 POST http://localhost:3000/api/auth/logout
+
+### P-12: login con otro usuario (200)
+POST http://localhost:3000/api/auth/login
+content-type: application/json
+
+{
+"usuario":"prueba3",
+"contrasena": "password123"
+}
+### P-12: editar partida de prueba1 con la sesion de prueba3 (403)
+PATCH http://localhost:3000/api/partidas/6b15f9fb99f0803cca3889e5
+content-type: application/json
+
+{
+"comentario": "intento"
+}
+### P-12: eliminar partida de prueba1 con la sesion de prueba3 (403)
+DELETE http://localhost:3000/api/partidas/6b15f9fb99f0803cca3889e5
