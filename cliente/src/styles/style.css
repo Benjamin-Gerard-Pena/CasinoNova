@@ -264,6 +264,8 @@ a:focus-visible, button:focus-visible, input:focus-visible {
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
 }
 h1 { color: white; }
+/* Los títulos usan la misma letra que el resto (index.css les ponía la del sistema) */
+h1, h2 { font-family: inherit; }
 h2, h3 { color: #CF1EF7; }
 #root { 
     min-height: 100vh; 

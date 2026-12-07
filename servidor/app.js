@@ -1,5 +1,6 @@
 import dotenv from 'dotenv';
 import dns from 'node:dns';
+import path from 'node:path';
 dotenv.config();
 
 // En algunos PC con Windows, Node no lee bien el DNS del sistema y falla con
@@ -42,6 +43,16 @@ app.use(session({
 app.use('/api/auth', authRoutes);
 app.use('/api/jugador', jugadorRoutes);
 app.use('/api/partidas', partidasRoutes);
+if (esProduccion){
+    const carpetaClientes = path.join(import.meta.dirname, '../cliente/dist');
+    app.use(express.static(carpetaClientes));
+    app.use((req,res,next)=>{
+        if (req.method === 'GET' && !req.path.startsWith('/api')){
+            return res.sendFile(path.join(carpetaClientes, 'index.html'));
+        }
+        next();
+    });
+}
 app.use((err, req, res, next) => {
     // Si el body no es un JSON válido, es un error del cliente (400), no del servidor.
     if (err.type === 'entity.parse.failed') {

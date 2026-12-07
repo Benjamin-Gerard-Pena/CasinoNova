@@ -77,9 +77,9 @@ En Blackjack, el mazo y las manos se guardan en la sesión del servidor. `inicia
 
 ## Despliegue
 
-- Frontend: (URL)
-- API: (URL)
-- Commit entregado (SHA): (completar)
+- URL (frontend y API): https://52-201-187-82.sslip.io
+- Infraestructura: AWS EC2 con IP elástica, Nginx (HTTPS) y pm2; base de datos en MongoDB Atlas.
+- Commit entregado (SHA): e6f35e4
 
 ## Pruebas
 
