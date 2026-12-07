@@ -79,5 +79,32 @@ content-type: application/json
 GET http://localhost:3000/api/partidas/6b0f496511c4d5d8b3829ffd
 ### eliminar partida (204)
 DELETE http://localhost:3000/api/partidas/6b0f496511c4d5d8b3829ffd
+### blackjack: pedir carta sin mano activa (400)
+POST http://localhost:3000/api/partidas/blackjack/pedir
+### blackjack: apuesta invalida (400)
+POST http://localhost:3000/api/partidas/blackjack/iniciar
+content-type: application/json
+
+{
+"apuesta": -500
+}
+### blackjack: iniciar mano (200, o 201 si alguien tiene blackjack de entrada)
+POST http://localhost:3000/api/partidas/blackjack/iniciar
+content-type: application/json
+
+{
+"apuesta": 5000
+}
+### blackjack: iniciar otra vez sin terminar la mano (400)
+POST http://localhost:3000/api/partidas/blackjack/iniciar
+content-type: application/json
+
+{
+"apuesta": 5000
+}
+### blackjack: pedir carta (200, o 201 si se pasa de 21)
+POST http://localhost:3000/api/partidas/blackjack/pedir
+### blackjack: plantarse (201, juega la casa y se guarda la partida)
+POST http://localhost:3000/api/partidas/blackjack/plantarse
 ### cerrar sesion (204)
 POST http://localhost:3000/api/auth/logout
