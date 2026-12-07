@@ -4,7 +4,7 @@ export const juegosDisponibles = [
         nombre: "Ruleta", //quien le puso europea?? XD
         minBet: 1000,
         maxBet: 500000,
-        regla: "Elige un número o color (Rojo/Negro). Multiplicador x2.",
+        regla: "Elige un número del 0 al 36 (paga x36) o un color Rojo/Negro (paga x2).",
         imagen: "images/ruleta.jpg"
     },
     {

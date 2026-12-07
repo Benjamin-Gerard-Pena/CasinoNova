@@ -71,6 +71,10 @@ Todas responden JSON. Las rutas con sesión "Sí" responden 401 si no hay sesió
 
 En Blackjack, el mazo y las manos se guardan en la sesión del servidor. `iniciar` y `pedir` responden 201 cuando la mano termina altiro (Blackjack de entrada o el jugador se pasa de 21).
 
+## Limitaciones conocidas
+
+- **Dino:** el punto de choque (`crashPoint`) se sortea en el servidor, pero se envía al cliente al iniciar la partida (`/api/partidas/dino/iniciar`), porque la animación del juego lo necesita para saber cuándo cae el meteorito. Alguien que revise la respuesta en las herramientas del navegador podría verlo antes de retirarse. El servidor igual valida en `/dino/finalizar` que el retiro no supere el punto de choque guardado en la sesión, así que no se puede cobrar más de lo que salió.
+
 ## Despliegue
 
 - Frontend: (URL)
