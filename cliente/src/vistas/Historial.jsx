@@ -59,12 +59,12 @@ export default function Historial() {
           <tbody>
             {partidas.map((p) => (
               <tr key={p._id}>
-                <td>{p.juegoId}</td>
-                <td>${p.apuesta.toLocaleString('es-CL')}</td>
-                <td>{p.resultado}</td>
-                <td>${p.premio.toLocaleString('es-CL')}</td>
-                <td>{new Date(p.fecha).toLocaleString('es-CL')}</td>
-                <td>
+                <td data-label="Juego">{p.juegoId}</td>
+                <td data-label="Apuesta">${p.apuesta.toLocaleString('es-CL')}</td>
+                <td data-label="Resultado">{p.resultado}</td>
+                <td data-label="Premio">${p.premio.toLocaleString('es-CL')}</td>
+                <td data-label="Fecha">{new Date(p.fecha).toLocaleString('es-CL')}</td>
+                <td data-label="Comentario">
                   {editando === p._id ? (
                     <>
                       <label htmlFor={`c-${p._id}`}>Comentario:</label>{' '}
@@ -76,17 +76,17 @@ export default function Historial() {
                 </td>
                 <td>
                   {editando === p._id ? (
-                    <>
-                      <button type="button" className="mi-botton" onClick={() => guardar(p._id)}>Guardar</button>{' '}
+                    <div className="acciones">
+                      <button type="button" className="mi-botton" onClick={() => guardar(p._id)}>Guardar</button>
                       <button type="button" className="mi-botton" onClick={() => setEditando(null)}>Cancelar</button>
-                    </>
+                    </div>
                   ) : (
-                    <>
+                    <div className="acciones">
                       <button type="button" className="mi-botton" onClick={() => { setEditando(p._id); setTexto(p.comentario || ''); }}>
                         Editar comentario
-                      </button>{' '}
+                      </button>
                       <button type="button" className="mi-botton" onClick={() => eliminar(p._id)}>Eliminar</button>
-                    </>
+                    </div>
                   )}
                 </td>
               </tr>

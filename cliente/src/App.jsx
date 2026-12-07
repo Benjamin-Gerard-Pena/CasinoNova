@@ -1,4 +1,3 @@
-import { useState } from 'react'
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import './styles/style.css'
 import Header from './componentes/Header.jsx'
@@ -13,15 +12,13 @@ import Registro from './vistas/Registro.jsx'
 import RutaProtegida from './componentes/RutaProtegida.jsx'
 
 function App() {
-  const [busqueda, setBusqueda] = useState('')
-
   return (
     <BrowserRouter>
       <SesionProvider>
-        <Header busqueda={busqueda} onBusqueda={setBusqueda} />
+        <Header />
         <main>
           <Routes>
-            <Route path="/" element={<Catalogo busqueda={busqueda} />} />
+            <Route path="/" element={<Catalogo />} />
             <Route path="/login" element={<Login />} />
             <Route path="/registro" element={<Registro />} />
             <Route path="/historial" element={<RutaProtegida><Historial /></RutaProtegida>} />

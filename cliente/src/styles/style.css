@@ -10,11 +10,6 @@ body {
 main {
     flex: 1;
 }
-.contenedor-marca {
-    color: #CF1EF7;
-    align-content: flex-start;
-    justify-self: start;
-}
 .contenedor-sesion{
     display: flex;
     align-items: center;
@@ -47,39 +42,51 @@ main {
     max-width: none;
     box-sizing: border-box;
 }
-.contenedor-perfil{
-    display: flex;
-    align-items: center;
-    gap:12px;
-    color: #CF1EF7;
-    align-content: flex-start;
-    justify-self: end;
-
-}
 
 .contenedor_superior{
     display: flex;
     align-items: center;
     justify-content: center;
-    margin-top: 10px;
+    margin-top: 0;
     gap: 10px;
 }
-.barra{
-    max-width: 400px;
-    width: 100%;
-}
+/* Encabezado: en PC una fila (logo | botones | perfil).
+   En celular dos filas: logo y perfil arriba, botones abajo (ver @media). */
 .zona_superior {
     background-color: #06181F;
     display: grid;
     grid-template-columns: 1fr auto 1fr;
+    grid-template-areas: "marca nav perfil";
     align-items: center;
-    padding: 10px 40px;
+    padding: 8px 40px;
     box-sizing: border-box;
     position: sticky;
     top: 0;
     z-index: 1000;
     gap: 10px;
 }
+.contenedor-marca {
+    grid-area: marca;
+    justify-self: start;
+}
+.contenedor-marca img {
+    display: block;
+    height: 56px;
+    width: auto; /* el ancho se ajusta solo según la imagen */
+}
+.contenedor_superior { grid-area: nav; }
+.contenedor-perfil {
+    grid-area: perfil;
+    justify-self: end;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+.boton-perfil img {
+    display: block;
+    border-radius: 50%;
+}
+.boton-perfil:hover img { box-shadow: 0 0 0 3px #CF1EF7; }
 .juegos{
     text-align: left;
     max-width: 600px;
@@ -214,24 +221,17 @@ a:focus-visible, button:focus-visible, input:focus-visible {
 
 @media (max-width: 768px) {
     .zona_superior {
-        grid-template-columns: 1fr;
-        justify-items: center;
-        padding: 15px;
-        gap: 15px;
-    }
-    .contenedor-marca, .contenedor-perfil {
-        justify-self: center;
-    }
-    .barra {
-        width: 100%;
+        grid-template-columns: auto 1fr;
+        grid-template-areas:
+            "marca perfil"
+            "nav nav";
+        padding: 8px 15px;
     }
     .contenedor_superior {
         flex-wrap: wrap;
     }
-    .contenedor-perfil {
-        width: 100%;
-        justify-content: space-between;
-    }
+    .contenedor-perfil { gap: 8px; }
+    .saldo { font-size: 13px; }
     .contenedor-sesion {
         flex-direction: column;
     }
@@ -363,4 +363,41 @@ th, td { padding: 8px;
     border: 1px solid #CF1EF7;
     border-radius: 6px;
     padding: 6px 8px;
+}
+
+/* Botones de cada fila del historial (Editar / Eliminar) */
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+/* Historial en celular: cada partida se ve como una tarjeta.
+   El nombre de la columna sale del atributo data-label de cada <td>. */
+@media (max-width: 600px) {
+    table thead { display: none; }
+    table, tbody, tr, td {
+        display: block;
+        width: 100%;
+        box-sizing: border-box;
+    }
+    tr {
+        border: 1px solid #2c4553;
+        border-radius: 10px;
+        margin-bottom: 12px;
+        padding: 8px;
+    }
+    td {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        border-bottom: none;
+    }
+    /* Solo las celdas con data-label muestran su nombre (Acciones no lo tiene) */
+    td[data-label]::before {
+        content: attr(data-label);
+        font-weight: bold;
+        color: #CF1EF7;
+    }
 }

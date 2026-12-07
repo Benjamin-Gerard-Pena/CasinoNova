@@ -76,16 +76,16 @@ content-type: application/json
 ### ver historial (200)
 GET http://localhost:3000/api/partidas
 ### editar comentario
-PATCH http://localhost:3000/api/partidas/6b0f496511c4d5d8b3829ffd
+PATCH http://localhost:3000/api/partidas/6b15f9fb99f0803cca3889e5
 content-type: application/json
 
 {
-"comentario": "Gane con el rojo"
+"comentario": "prueba 1234"
 }
 ### ver partida
-GET http://localhost:3000/api/partidas/6b0f496511c4d5d8b3829ffd
-### eliminar partida (204)
-DELETE http://localhost:3000/api/partidas/6b0f496511c4d5d8b3829ffd
+GET http://localhost:3000/api/partidas/6b15f9fb99f0803cca3889e5
+### eliminar partida (204; cambiar el _id por una partida propia que se pueda borrar)
+DELETE http://localhost:3000/api/partidas/6b15f83c5eb579184bb3b349
 ### blackjack: pedir carta sin mano activa (400)
 POST http://localhost:3000/api/partidas/blackjack/pedir
 ### blackjack: apuesta invalida (400)

@@ -111,6 +111,13 @@ export default function PanelApuesta({juego}) {
             setCargando(false);
         }
 }
+// Color de la caja del resultado (mismas clases que Ruleta y Blackjack, en juegos.css)
+let claseResultado = 'juego-resultado perdio';
+if (resultado && resultado.partida.resultado === 'GANADO') {
+    claseResultado = 'juego-resultado gano';
+} else if (resultado && resultado.partida.resultado === 'EMPATE') {
+    claseResultado = 'juego-resultado empate';
+}
 function reclamarDino() {
     iframeRef.current?.contentWindow?.postMessage(
         {tipo: 'RECLAMAR_DINO_API'},
@@ -135,7 +142,7 @@ function reclamarDino() {
                     className="frame-juego-react"
                 />
             )}
-            <form onSubmit={enviar} noValidate>
+            <form onSubmit={enviar} noValidate className="juego-form">
                 <label htmlFor="apuesta">
                     Apuesta ({juego.minBet.toLocaleString('es-CL')} a {juego.maxBet.toLocaleString('es-CL')}):
                 </label>{' '}
@@ -183,9 +190,9 @@ function reclamarDino() {
             {error && <p className="error-campo" role="alert">{error}</p>}
 
             {resultado && (
-                <div role="status">
+                <div role="status" className={claseResultado}>
                     {juego.id === 'ruleta' && <p> salio el numero: {resultado.numero}({resultado.color})</p>}
-                    {juego.id === 'dino' && <p> El meteorito cayo en: {resultado.crashPoint}x</p>}
+                    {juego.id === 'dino' && <p> El meteorito cayó en: {resultado.crashPoint}x</p>}
                     <p>Multiplicador: {resultado.partida.multiplicador}x</p>
                     <p>Resultado: {resultado.partida.resultado}</p>
                     <p>Premio: ${resultado.partida.premio.toLocaleString('es-CL')} CLP</p>

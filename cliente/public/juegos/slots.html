@@ -217,7 +217,7 @@
         }
         .reels {
             display: grid;
-            grid-template-columns: repeat(5, 1fr);
+            grid-template-columns: repeat(5, minmax(0, 1fr));
             gap: 7px;
             position: relative;
         }
@@ -240,13 +240,14 @@
         }
 
         .cell {
+            min-width: 0; /* deja que la celda se achique en pantallas angostas */
             height: clamp(50px, 16.5vh, 84px);
             background: radial-gradient(circle at 50% 32%, #ffffff 0%, var(--cell) 68%, #e4d3b5 100%);
             border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: clamp(26px, 8.5vh, 46px);
+            font-size: clamp(22px, min(8.5vh, 9vw), 46px); /* también según el ancho */
             line-height: 1;
             position: relative;
             box-shadow:
