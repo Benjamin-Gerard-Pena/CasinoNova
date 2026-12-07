@@ -43,7 +43,11 @@ app.use('/api/auth', authRoutes);
 app.use('/api/jugador', jugadorRoutes);
 app.use('/api/partidas', partidasRoutes);
 app.use((err, req, res, next) => {
-    console.error('Error inseperado', err);
+    // Si el body no es un JSON válido, es un error del cliente (400), no del servidor.
+    if (err.type === 'entity.parse.failed') {
+        return res.status(400).json({error: 'El cuerpo de la petición no es un JSON válido'});
+    }
+    console.error('Error inesperado', err);
     res.status(500).json({error: 'Error interno'});
 });
 async function iniciar(){

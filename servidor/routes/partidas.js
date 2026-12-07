@@ -82,7 +82,7 @@ router.post('/', async (req, res) => {
         const jugador = await Jugador.findOneAndUpdate(
             {_id: req.session.jugadorId, saldo: {$gte: apuesta}},
             {$inc: {saldo: premio - apuesta}},
-            {new: true}
+            {returnDocument: 'after'}
         );
         if (!jugador) {
             return res.status(400).json({error: 'Saldo insuficiente'});
@@ -124,10 +124,14 @@ router.post('/dino/iniciar', async (req, res) => {
         if (typeof apuesta !== 'number' || !Number.isInteger(apuesta) || apuesta > reglas.maxBet || apuesta < reglas.minBet) {
             return res.status(400).json({error: `La apuesta debe ser un número entero entre ${reglas.minBet} y ${reglas.maxBet}`});
         }
+        // Si ya hay una partida sin terminar, no se deja empezar otra (se perdería la primera apuesta).
+        if (req.session.dinoActivo) {
+            return res.status(400).json({error: 'Ya tienes una partida de Dino en juego'});
+        }
         const jugador = await Jugador.findOneAndUpdate(
             {_id: req.session.jugadorId, saldo: {$gte: apuesta}},
             {$inc: {saldo: -apuesta}},
-            {new: true}
+            {returnDocument: 'after'}
         );
         if (!jugador) {
             return res.status(400).json({error: 'Saldo insuficiente'});
@@ -163,7 +167,7 @@ router.post('/dino/finalizar', async (req, res) => {
             ? await Jugador.findByIdAndUpdate(
                 req.session.jugadorId,
                 { $inc: { saldo: premio } },
-                { new: true }
+                { returnDocument: 'after' }
             )
             : await Jugador.findById(req.session.jugadorId);
         const partida = await Partida.create({

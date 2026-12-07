@@ -95,8 +95,21 @@ export default function PanelApuesta({juego}) {
             setResultado(r);
             setCargando(false);
         } catch (err) {
-        setError(err.message);
-        setCargando(false);}
+            if (err.message === 'Ya tienes una partida de Dino en juego') {
+                // Quedó una partida sin terminar (por ejemplo, se recargó la página):
+                // se cierra como perdida para que se pueda volver a apostar.
+                try {
+                    const cierre = await finalizarDino(0);
+                    setSaldo(cierre.saldo);
+                    setError('Tenías una partida de Dino sin terminar y se registró como perdida. Puedes apostar de nuevo.');
+                } catch (err2) {
+                    setError(err2.message);
+                }
+            } else {
+                setError(err.message);
+            }
+            setCargando(false);
+        }
 }
 function reclamarDino() {
     iframeRef.current?.contentWindow?.postMessage(
