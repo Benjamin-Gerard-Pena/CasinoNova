@@ -78,8 +78,15 @@ En Blackjack, el mazo y las manos se guardan en la sesión del servidor. `inicia
 ## Despliegue
 
 - URL (frontend y API): https://52-201-187-82.sslip.io
-- Infraestructura: AWS EC2 con IP elástica, Nginx (HTTPS) y pm2; base de datos en MongoDB Atlas.
-- Commit entregado (SHA): e6f35e4
+- Fecha de despliegue: 2026-12-06
+- Commit entregado y desplegado (SHA): a5a4cc8
+
+Cómo está publicado:
+- AWS EC2 (Ubuntu) con IP elástica fija 52.201.187.82; base de datos en MongoDB Atlas.
+- Se usa `sslip.io` para tener un dominio que apunta a esa IP, porque el Learner Lab bloquea CloudFront y Let's Encrypt no emite certificados para una IP sola.
+- Nginx funciona como proxy inverso hacia Express (puerto 3000), con certificado HTTPS de Let's Encrypt (Certbot) y redirección de HTTP a HTTPS.
+- Express corre con PM2 y arranca solo si se reinicia la instancia.
+- El frontend se compila con `npm run build` en `cliente/` y, con `NODE_ENV=production`, Express sirve `cliente/dist` y la API desde la misma URL.
 
 ## Pruebas
 
