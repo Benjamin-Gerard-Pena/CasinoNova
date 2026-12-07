@@ -3,6 +3,7 @@ import { Link, useParams } from 'react-router-dom';
 import { juegosDisponibles } from '../data/dataJuegos.js';
 import PanelApuesta from '../componentes/PanelApuesta.jsx';
 import Ruleta from '../componentes/Ruleta.jsx';
+import Blackjack from '../componentes/Blackjack.jsx';
 import '../styles/juegos.css';
 
 export default function Jugar() {
@@ -13,10 +14,12 @@ export default function Jugar() {
 
   if (!juego) return <section className="vista"><h1>Ese juego no existe</h1><Link to="/">Volver</Link></section>;
 
-  // La ruleta tiene su propio componente; dino y slots usan PanelApuesta.
+  // Ruleta y Blackjack tienen su propio componente; dino y slots usan PanelApuesta.
   let contenido = <p>Próximamente</p>;
   if (juego.id === 'ruleta') {
     contenido = <Ruleta juego={juego} />;
+  } else if (juego.id === 'blackjack') {
+    contenido = <Blackjack juego={juego} />;
   } else if (juego.id === 'dino' || juego.id === 'slots') {
     contenido = <PanelApuesta juego={juego} />;
   }

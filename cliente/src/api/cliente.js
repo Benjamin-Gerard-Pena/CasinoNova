@@ -72,3 +72,16 @@ export function iniciarDino(apuesta) {
 export function finalizarDino(retiro) {
   return pedir('/partidas/dino/finalizar', { method: 'POST', body: { retiro } });
 }
+
+// Blackjack: el mazo y las manos viven en la sesión del servidor.
+export function iniciarBlackjack(apuesta) {
+  return pedir('/partidas/blackjack/iniciar', { method: 'POST', body: { apuesta } });
+}
+
+export function pedirCartaBlackjack() {
+  return pedir('/partidas/blackjack/pedir', { method: 'POST' });
+}
+
+export function plantarseBlackjack() {
+  return pedir('/partidas/blackjack/plantarse', { method: 'POST' });
+}
